@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+
 // The funniest one-line excuse an umbrella gave for vanishing in the rain.
 // Built in two halves: the opener (the grievances) and the punchline.
 
@@ -25,6 +27,6 @@ const line = opener + punch;
 validate(line);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-await Bun.$`mkdir -p ${outDir}`.quiet();
-await Bun.write(`${outDir}/entry.txt`, line);
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, line);
 console.log(`wrote ${line.length} chars to ${outDir}/entry.txt`);
